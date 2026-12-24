@@ -23,7 +23,7 @@ Python, Streamlit (the page), Ollama and Qwen3 8B (the AI), SQLite (saving the q
 
 1. `read_resume` takes the text out of the PDF.
 2. `make_questions` sends that text to the model with a prompt, and splits the reply into questions and answers.
-3. `QuestionBook` is a class that saves the questions in SQLite. The same question is not saved twice.
+3. `add_question` saves each question in SQLite. The same question is not saved twice.
 4. The page shows only the questions that are not done yet.
 
 ## Example
