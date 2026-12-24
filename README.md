@@ -1,15 +1,28 @@
 # Interview Practice Bot
 
-A small Python app to practise interview questions from your own resume.
+A small Generative AI app, made in Python, to practise interview questions from your own resume.
 
-You upload your resume as a PDF. The app reads it, asks an AI model to make 8 questions from it, and saves them in a SQLite database. You practise them one by one and press Done. You can also ask your own question about the resume.
+You upload your resume as a PDF. The app reads it, asks a large language model (LLM) to write 8 questions and answers from it, and saves them in a SQLite database. You practise them one by one and press Done. You can also ask your own question about the resume.
 
-The AI model runs on your laptop with Ollama, so your resume is not sent to any website.
+The model is Qwen3 8B. It runs on your laptop with Ollama, so your resume is not sent to any website.
+
+![The app with 8 questions made from the sample resume](screenshot.png)
+
+## Where Generative AI is used
+
+- **Making questions:** the model reads the resume and writes new questions with short answers.
+- **Answering:** you type a question, and the model answers it from the resume.
+
+In both places the prompt tells the model to use only the facts in the resume. If you ask something that is not there, it is told to say "This is not in the resume."
+
+## Made with
+
+Python, Streamlit (the page), Ollama and Qwen3 8B (the AI), SQLite (saving the questions), pypdf (reading the PDF).
 
 ## How it works
 
 1. `read_resume` takes the text out of the PDF.
-2. `make_questions` sends that text to the AI with clear instructions, and splits the reply into questions and answers.
+2. `make_questions` sends that text to the model with a prompt, and splits the reply into questions and answers.
 3. `QuestionBook` is a class that saves the questions in SQLite. The same question is not saved twice.
 4. The page shows only the questions that are not done yet.
 
