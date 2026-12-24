@@ -1,0 +1,5 @@
+# saved questions and personal resumes stay on the laptop
+practice.db
+*.pdf
+!sample_resume.pdf
+__pycache__/
