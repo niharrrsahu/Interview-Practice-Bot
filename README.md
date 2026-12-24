@@ -13,6 +13,13 @@ The AI model runs on your laptop with Ollama, so your resume is not sent to any 
 3. `QuestionBook` is a class that saves the questions in SQLite. The same question is not saved twice.
 4. The page shows only the questions that are not done yet.
 
+## Example
+
+From `sample_resume.pdf`, it made this question:
+
+> Q: What did you do in the Library Management project?
+> A: I made a system that saves books and members and shows which books are late.
+
 ## The database
 
 One table, `questions`, with `id`, `question`, `answer` and `done`. The app uses CREATE, INSERT, SELECT, UPDATE and DELETE.
